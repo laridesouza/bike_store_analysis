@@ -1,0 +1,233 @@
+# 03 — Dicionário de Dados
+
+## 1. Objetivo
+
+Este documento apresenta o dicionário de dados do banco de dados BikeStore, descrevendo as tabelas, colunas, tipos de dados, chaves e regras de preenchimento.
+
+O objetivo é padronizar a estrutura do banco de dados e servir como referência para sua implementação no Microsoft SQL Server.
+
+## 2. Convenções
+
+| Sigla | Significado |
+|---|---|
+| PK | Primary Key (Chave Primária) |
+| FK | Foreign Key (Chave Estrangeira) |
+| NOT NULL | Campo obrigatório |
+| NULL | Campo que permite valores ausentes |
+
+### Padrões de tipos de dados
+
+- `INT`: números inteiros e identificadores.
+- `SMALLINT`: números inteiros com intervalo menor.
+- `TINYINT`: números inteiros pequenos, como códigos de status.
+- `BIT`: valores booleanos (0 ou 1).
+- `VARCHAR(n)`: textos de tamanho variável.
+- `DATE`: datas sem informação de horário.
+- `DECIMAL(p,s)`: números decimais com precisão definida.
+
+## 3. Dicionário de dados
+
+### 3.1. Tabela: brands
+
+**Descrição:** armazena as marcas dos produtos comercializados.
+
+| Coluna | Tipo SQL | Chave | Nulidade | Descrição |
+|---|---|---|---|---|
+| brand_id | INT | PK | NOT NULL | Identificador único da marca |
+| brand_name | VARCHAR(100) | — | NOT NULL | Nome da marca |
+
+### 3.2. Tabela: categories
+
+**Descrição:** armazena as categorias dos produtos.
+
+| Coluna | Tipo SQL | Chave | Nulidade | Descrição |
+|---|---|---|---|---|
+| category_id | INT | PK | NOT NULL | Identificador único da categoria |
+| category_name | VARCHAR(100) | — | NOT NULL | Nome da categoria |
+
+### 3.3. Tabela: customers
+
+**Descrição:** armazena os dados cadastrais dos clientes.
+
+| Coluna | Tipo SQL | Chave | Nulidade | Descrição |
+|---|---|---|---|---|
+| customer_id | INT | PK | NOT NULL | Identificador único do cliente |
+| first_name | VARCHAR(100) | — | NOT NULL | Primeiro nome do cliente |
+| last_name | VARCHAR(100) | — | NOT NULL | Sobrenome do cliente |
+| phone | VARCHAR(25) | — | NULL | Telefone de contato |
+| email | VARCHAR(255) | — | NOT NULL | Endereço de e-mail |
+| street | VARCHAR(255) | — | NOT NULL | Endereço residencial |
+| city | VARCHAR(100) | — | NOT NULL | Cidade |
+| state | VARCHAR(50) | — | NOT NULL | Estado |
+| zip_code | VARCHAR(20) | — | NOT NULL | Código postal |
+
+### 3.4. Tabela: stores
+
+**Descrição:** armazena as informações cadastrais das lojas.
+
+| Coluna | Tipo SQL | Chave | Nulidade | Descrição |
+|---|---|---|---|---|
+| store_id | INT | PK | NOT NULL | Identificador único da loja |
+| store_name | VARCHAR(255) | — | NOT NULL | Nome da loja |
+| phone | VARCHAR(25) | — | NULL | Telefone de contato |
+| email | VARCHAR(255) | — | NOT NULL | E-mail da loja |
+| street | VARCHAR(255) | — | NOT NULL | Endereço da loja |
+| city | VARCHAR(100) | — | NOT NULL | Cidade |
+| state | VARCHAR(50) | — | NOT NULL | Estado |
+| zip_code | VARCHAR(20) | — | NOT NULL | Código postal |
+
+### 3.5. Tabela: staffs
+
+**Descrição:** armazena os funcionários e suas relações hierárquicas dentro da organização.
+
+| Coluna | Tipo SQL | Chave | Nulidade | Descrição |
+|---|---|---|---|---|
+| staff_id | INT | PK | NOT NULL | Identificador único do funcionário |
+| first_name | VARCHAR(100) | — | NOT NULL | Primeiro nome |
+| last_name | VARCHAR(100) | — | NOT NULL | Sobrenome |
+| email | VARCHAR(255) | — | NOT NULL | E-mail corporativo |
+| phone | VARCHAR(25) | — | NULL | Telefone de contato |
+| active | BIT | — | NOT NULL | Indicador de funcionário ativo |
+| store_id | INT | FK | NOT NULL | Loja à qual o funcionário está associado |
+| manager_id | INT | FK | NULL | Identificador do gerente responsável |
+
+**Relacionamentos:**
+- `store_id` referencia `stores.store_id`.
+- `manager_id` referencia `staffs.staff_id`, estabelecendo uma relação hierárquica entre funcionários.
+
+### 3.6. Tabela: products
+
+**Descrição:** armazena os produtos comercializados pela rede de lojas.
+
+| Coluna | Tipo SQL | Chave | Nulidade | Descrição |
+|---|---|---|---|---|
+| product_id | INT | PK | NOT NULL | Identificador único do produto |
+| product_name | VARCHAR(255) | — | NOT NULL | Nome do produto |
+| brand_id | INT | FK | NOT NULL | Marca do produto |
+| category_id | INT | FK | NOT NULL | Categoria do produto |
+| model_year | SMALLINT | — | NOT NULL | Ano do modelo |
+| list_price | DECIMAL(10,2) | — | NOT NULL | Preço de tabela do produto |
+
+**Relacionamentos:**
+- `brand_id` referencia `brands.brand_id`.
+- `category_id` referencia `categories.category_id`.
+
+### 3.7. Tabela: orders
+
+**Descrição:** armazena os pedidos realizados pelos clientes.
+
+| Coluna | Tipo SQL | Chave | Nulidade | Descrição |
+|---|---|---|---|---|
+| order_id | INT | PK | NOT NULL | Identificador único do pedido |
+| customer_id | INT | FK | NOT NULL | Cliente responsável pelo pedido |
+| order_status | TINYINT | — | NOT NULL | Código do status do pedido |
+| order_date | DATE | — | NOT NULL | Data de realização do pedido |
+| required_date | DATE | — | NOT NULL | Data prevista para entrega |
+| shipped_date | DATE | — | NULL | Data efetiva de envio |
+| store_id | INT | FK | NOT NULL | Loja responsável pelo pedido |
+| staff_id | INT | FK | NOT NULL | Funcionário responsável pelo pedido |
+
+**Relacionamentos:**
+- `customer_id` referencia `customers.customer_id`.
+- `store_id` referencia `stores.store_id`.
+- `staff_id` referencia `staffs.staff_id`.
+
+**Observação:** `shipped_date` permite valores NULL porque existem pedidos sem data de envio registrada.
+
+**Códigos de status utilizados na base:**
+
+| Código | Status |
+|---|---|
+| 1 | Pending |
+| 2 | Processing |
+| 3 | Rejected |
+| 4 | Completed |
+
+### 3.8. Tabela: order_items
+
+**Descrição:** armazena os itens associados a cada pedido, incluindo quantidade, preço e desconto aplicado.
+
+| Coluna | Tipo SQL | Chave | Nulidade | Descrição |
+|---|---|---|---|---|
+| order_id | INT | PK / FK | NOT NULL | Identificador do pedido |
+| item_id | INT | PK | NOT NULL | Número sequencial do item dentro do pedido |
+| product_id | INT | FK | NOT NULL | Produto associado ao item |
+| quantity | INT | — | NOT NULL | Quantidade de unidades do produto |
+| list_price | DECIMAL(10,2) | — | NOT NULL | Preço unitário de tabela no momento do pedido |
+| discount | DECIMAL(4,2) | — | NOT NULL | Percentual de desconto aplicado |
+
+**Chave primária composta:**
+- `order_id`
+- `item_id`
+
+**Relacionamentos:**
+- `order_id` referencia `orders.order_id`.
+- `product_id` referencia `products.product_id`.
+
+**Observação:** o desconto é armazenado em formato decimal. Por exemplo, 0.10 representa 10%.
+
+### 3.9. Tabela: stocks
+
+**Descrição:** armazena a quantidade disponível de cada produto em cada loja.
+
+| Coluna | Tipo SQL | Chave | Nulidade | Descrição |
+|---|---|---|---|---|
+| store_id | INT | PK / FK | NOT NULL | Identificador da loja |
+| product_id | INT | PK / FK | NOT NULL | Identificador do produto |
+| quantity | INT | — | NOT NULL | Quantidade disponível em estoque |
+
+**Chave primária composta:**
+- `store_id`
+- `product_id`
+
+**Relacionamentos:**
+- `store_id` referencia `stores.store_id`.
+- `product_id` referencia `products.product_id`.
+
+## 4. Resumo das tabelas e chaves primárias
+
+| Tabela | Chave primária |
+|---|---|
+| brands | brand_id |
+| categories | category_id |
+| customers | customer_id |
+| stores | store_id |
+| staffs | staff_id |
+| products | product_id |
+| orders | order_id |
+| order_items | order_id + item_id |
+| stocks | store_id + product_id |
+
+## 5. Resumo dos relacionamentos
+
+| Tabela de origem | Coluna FK | Tabela de destino | Coluna referenciada |
+|---|---|---|---|
+| products | brand_id | brands | brand_id |
+| products | category_id | categories | category_id |
+| orders | customer_id | customers | customer_id |
+| orders | store_id | stores | store_id |
+| orders | staff_id | staffs | staff_id |
+| order_items | order_id | orders | order_id |
+| order_items | product_id | products | product_id |
+| stocks | store_id | stores | store_id |
+| stocks | product_id | products | product_id |
+| staffs | store_id | stores | store_id |
+| staffs | manager_id | staffs | staff_id |
+
+## 6. Regras e considerações técnicas
+
+1. As chaves primárias devem garantir a identificação única dos registros.
+2. As chaves estrangeiras devem garantir a integridade referencial entre as tabelas.
+3. Campos de identificação postal, como `zip_code`, devem ser armazenados como texto.
+4. Preços e descontos devem utilizar tipos decimais, evitando imprecisões de ponto flutuante.
+5. Datas devem ser armazenadas utilizando o tipo DATE.
+6. Campos com valores ausentes identificados na auditoria devem permitir NULL quando aplicável.
+7. As chaves primárias compostas de `order_items` e `stocks` devem ser implementadas respeitando suas respectivas combinações de colunas.
+
+## 7. Observações sobre a implementação
+
+Os tipos de dados e tamanhos apresentados representam a proposta inicial para o SQL Server.
+
+Antes da criação definitiva das tabelas, serão verificadas as características dos dados, incluindo comprimentos máximos de textos e compatibilidade dos tipos.
+
+Restrições adicionais, como CHECK e DEFAULT, serão avaliadas durante a implementação do banco de dados.
