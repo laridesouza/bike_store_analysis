@@ -1,4 +1,4 @@
-## Auditoria e qualidade dos dados
+# Etapa 1 - Auditoria e qualidade dos dados
 
 Foi realizada uma análise exploratória inicial utilizando Python e Pandas, com o objetivo de avaliar a estrutura e a integridade dos arquivos CSV antes da importação para o banco de dados.
 
