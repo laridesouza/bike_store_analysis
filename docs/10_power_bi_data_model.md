@@ -87,7 +87,7 @@ Ao final desta etapa, o Power BI estava conectado ao banco de dados, com as seis
 
 O modelo está preparado para a criação de medidas DAX e, posteriormente, para o desenvolvimento do dashboard de análise comercial.
 
-## 7. Evidência visual
+## 7. Estrutura do modelo de dados
 
 A imagem abaixo apresenta a estrutura do modelo de dados no Power BI, incluindo as tabelas e seus relacionamentos.
 
