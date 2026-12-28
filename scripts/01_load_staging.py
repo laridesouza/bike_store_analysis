@@ -1,12 +1,9 @@
-
-
 import os
 import pandas as pd
 import pyodbc
 
 from pathlib import Path
 from dotenv import load_dotenv
-
 
 # =====================================================
 # 1. CONFIGURAÇÕES DO PROJETO
