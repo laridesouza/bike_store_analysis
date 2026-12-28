@@ -92,5 +92,5 @@ O modelo está preparado para a criação de medidas DAX e, posteriormente, para
 A imagem abaixo apresenta a estrutura do modelo de dados no Power BI, incluindo as tabelas e seus relacionamentos.
 
 <p align="center">
-  <img src="docs/images/power_bi_model.png" alt="power bi model" width="750">
+  <img src="images/power_bi_model.png" alt="power bi model" width="750">
 </p>
