@@ -250,5 +250,3 @@ Os filtros temporais do relatório serão utilizados nas análises de vendas, re
 **Em desenvolvimento — etapa de construção dos dashboards no Power BI.**
 
 ---
-
-Projeto desenvolvido para fins de estudo, prática e portfólio em Análise de Dados.
